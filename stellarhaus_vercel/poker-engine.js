@@ -212,11 +212,11 @@ function describeHand(hole, board) {
 function roundUnit(x) { return Math.max(0, Math.round(x / UNIT) * UNIT); }
 function randBetween(a, b) { return a + rand() * (b - a); }
 
-// Seats (clockwise): Kevin, Firo, Dwan, Hellmuth, Negreanu.
-// Chip ranks: two bots lead (1st & 2nd), Firo 3rd and close to 2nd, a bot 4th, Kevin last.
+// Seats (clockwise): Loki, Firo, Dwan, Hellmuth, Negreanu.
+// Chip ranks: two bots lead (1st & 2nd), Firo 3rd and close to 2nd, a bot 4th, Loki last.
 // Everyone starts even: 60 big blinds at level 1 (2M BB → 120M).
 function dealStacks(botIds) {
-  const even = LEVELS[0].bb * 60, out = { kevin: even, firo: even };
+  const even = LEVELS[0].bb * 60, out = { loki: even, firo: even };
   for (const id of botIds) out[id] = even;
   return out;
 }
@@ -227,7 +227,7 @@ function dealStacksTiered(botIds) {
   const s3 = roundUnit(s2 * randBetween(0.91, 0.97));
   const s4 = roundUnit(randBetween(110e6, 140e6));
   const s5 = roundUnit(Math.min(randBetween(80e6, 95e6), s4 - 15e6));
-  return { [order[0]]: s1, [order[1]]: s2, firo: s3, [order[2]]: s4, kevin: s5 };
+  return { [order[0]]: s1, [order[1]]: s2, firo: s3, [order[2]]: s4, loki: s5 };
 }
 
 function newGame(seats, opts) {

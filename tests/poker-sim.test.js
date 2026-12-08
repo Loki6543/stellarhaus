@@ -6,7 +6,7 @@ const W = require('../stellarhaus_vercel/poker-engine.js');
 const B = require('../stellarhaus_vercel/poker-bots.js');
 
 const SEATS = [
-  { id: 'kevin', name: 'Kevin', kind: 'human' },
+  { id: 'loki', name: 'Loki', kind: 'human' },
   { id: 'firo', name: 'Firo', kind: 'human' },
   { id: 'dwan', name: 'Tom Dwan', kind: 'bot', persona: 'dwan' },
   { id: 'hellmuth', name: 'Phil Hellmuth', kind: 'bot', persona: 'hellmuth' },
@@ -64,7 +64,7 @@ test('evaluator ranks hands correctly', () => {
 });
 
 test('side pots and odd chips', () => {
-  const G = W.newGame(SEATS, { stacks: { kevin: 10e6, firo: 50e6, dwan: 80e6, hellmuth: 30e6, negreanu: 60e6 } });
+  const G = W.newGame(SEATS, { stacks: { loki: 10e6, firo: 50e6, dwan: 80e6, hellmuth: 30e6, negreanu: 60e6 } });
   G.button = 4; W.startHand(G);
   // Everyone shoves / calls preflop
   let guard = 0;
@@ -79,11 +79,11 @@ test('side pots and odd chips', () => {
 });
 
 test('incomplete all-in raise does not reopen betting', () => {
-  const G = W.newGame(SEATS, { stacks: { kevin: 7e6, firo: 100e6, dwan: 100e6, hellmuth: 100e6, negreanu: 100e6 } });
-  G.button = 1; W.startHand(G); // SB dwan, BB hellmuth, UTG negreanu, CO kevin, BTN firo
+  const G = W.newGame(SEATS, { stacks: { loki: 7e6, firo: 100e6, dwan: 100e6, hellmuth: 100e6, negreanu: 100e6 } });
+  G.button = 1; W.startHand(G); // SB dwan, BB hellmuth, UTG negreanu, CO loki, BTN firo
   assert.strictEqual(G.players[G.toAct].id, 'negreanu');
   W.applyAction(G, G.toAct, { type: 'raise', to: 5e6 });   // open to 5M (raise of 3M)
-  W.applyAction(G, G.toAct, { type: 'raise', to: 7e6 });   // kevin all-in 7M: only +2M, incomplete
+  W.applyAction(G, G.toAct, { type: 'raise', to: 7e6 });   // loki all-in 7M: only +2M, incomplete
   W.applyAction(G, G.toAct, { type: 'fold' });             // firo
   W.applyAction(G, G.toAct, { type: 'fold' });             // dwan
   W.applyAction(G, G.toAct, { type: 'call' });             // hellmuth calls 7M
@@ -93,7 +93,7 @@ test('incomplete all-in raise does not reopen betting', () => {
 });
 
 test('heads-up: button posts small blind and acts first preflop', () => {
-  const G = W.newGame(SEATS, { stacks: { kevin: 0, firo: 50e6, dwan: 0, hellmuth: 0, negreanu: 60e6 } });
+  const G = W.newGame(SEATS, { stacks: { loki: 0, firo: 50e6, dwan: 0, hellmuth: 0, negreanu: 60e6 } });
   G.players.forEach(p => { if (!p.stack) p.out = true; });
   G.button = 1; W.startHand(G);
   assert.strictEqual(G.sb, G.button);
@@ -132,15 +132,15 @@ test('head-to-head ledger stays consistent and rivalries shape decisions', () =>
   fresh.bot.hellmuth = { tilt: 3, mood: 'tilt' };
   assert.ok(B.rival(fresh, neg, hell).callAdj < 0, 'Negreanu pounces on a tilted Hellmuth');
   // Live ledger: a player who keeps folding to Dwan gets bluffed more
-  fresh.h2h['dwan>kevin'] = { faced: 10, fold: 9, sd: 0, won: 0, caught: 0, shownBluff: 0, net: 0 };
-  const kev = fresh.players.find(p => p.id === 'kevin');
-  assert.ok(B.rival(fresh, dwan, kev).bluffMul > 1.3);
+  fresh.h2h['dwan>loki'] = { faced: 10, fold: 9, sd: 0, won: 0, caught: 0, shownBluff: 0, net: 0 };
+  const lok = fresh.players.find(p => p.id === 'loki');
+  assert.ok(B.rival(fresh, dwan, lok).bluffMul > 1.3);
 });
 
-test('Firo busting ends the event; Kevin busting does not', () => {
+test('Firo busting ends the event; Loki busting does not', () => {
   const seats = SEATS.map(s => s.id === 'firo' ? Object.assign({}, s, { endsGame: true }) : s);
-  for (const loser of ['kevin', 'firo']) {
-    const G = W.newGame(seats, { stacks: { kevin: 20e6, firo: 20e6, dwan: 100e6, hellmuth: 90e6, negreanu: 80e6 } });
+  for (const loser of ['loki', 'firo']) {
+    const G = W.newGame(seats, { stacks: { loki: 20e6, firo: 20e6, dwan: 100e6, hellmuth: 90e6, negreanu: 80e6 } });
     G.button = 4; W.startHand(G);
     const p = G.players.find(x => x.id === loser);
     p.stack = 0; G.players.forEach(x => x.startStack = x.stack + (x === p ? 1 : 0));
