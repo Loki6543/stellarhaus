@@ -1,12 +1,5 @@
 {
   "rewrites": [
-    {
-      "source": "/for-stella",
-      "destination": "/for-stella.html"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
